@@ -88,7 +88,7 @@ const levels=[
  {name:"Misr vers Lausanne",places:[{x:1,y:17,e:"🌾",n:"Sapa"},{x:17,y:17,e:"🏮",n:"Hanoïïï"}]}
 ];
 const ghostColors=["#ef668e","#64d9d2","#f6a64e","#b69af2"];
-let map, dots=[], player, ghosts=[], score=0,lives=9,level=0,power=0,gameOn=false,gameWon=false,loopId=null,moveTick=0,audioCtx=null,musicTimer=null,musicStep=0;
+let map, dots=[], player, ghosts=[], score=0,lives=11,level=0,power=0,gameOn=false,gameWon=false,loopId=null,moveTick=0,audioCtx=null,musicTimer=null,musicStep=0;
 const dirs={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 const opposite={left:"right",right:"left",up:"down",down:"up"};
 function center(x,y){return {x:x*TILE+TILE/2,y:y*TILE+TILE/2}}
@@ -132,7 +132,7 @@ function stepPlayer(){
  if(i>=0){score+=dots[i].pellet?50:10;if(dots[i].pellet){power=55;tone(523,.22,.035)}else tone(740,.045,.012);dots.splice(i,1)}
  const place=levels[level].places.find(p=>p.x===player.x&&p.y===player.y);
  if(place&&!place.collected){place.collected=true;score+=250}
- if(levels[level].places.every(p=>p.collected)){level++;if(level>=levels.length){win()}else{levels[level].places.forEach(p=>p.collected=false);nextLevel()}}
+ if(dots.length===0&&levels[level].places.every(p=>p.collected)){level++;if(level>=levels.length){win()}else{levels[level].places.forEach(p=>p.collected=false);nextLevel()}}
 }
 function ghostStep(g){
  let choices=Object.keys(dirs).filter(d=>open(g.x+dirs[d][0],g.y+dirs[d][1])&&d!==opposite[g.dir]);
@@ -163,8 +163,8 @@ function nextLevel(){setupLevel();draw();updateHud()}
 function showOverlay(title,text,button){gameOn=false;stopMusic();clearInterval(loopId);$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button;$('overlay').classList.remove('hidden')}
 function gameOver(){showOverlay("L00zer lol","Tu t'es fait bouffer","Recommencer pour romiomiom")}
 function win(){gameWon=true;gameOn=false;stopMusic();[523,659,784,1047].forEach((n,i)=>setTimeout(()=>tone(n,.32,.045),i*180));clearInterval(loopId);$('overlayTitle').textContent="Veux-tu rester ce que tu représentes pour moi à tout jamais ?";$('overlayText').textContent="";$('start').textContent="J'axepte";$('overlay').classList.remove('hidden')}
-function startGame(){gameWon=false;score=0;lives=9;level=0;power=0;nextLevel();$('overlay').classList.add('hidden');gameOn=true;startMusic();if(loopId)clearInterval(loopId);loopId=setInterval(tick,125)}
-$('start').addEventListener('click',()=>{if(gameWon){$('overlayTitle').textContent="♡";$('overlayText').textContent="Quelle joie !";$('start').style.display="none";return}$('start').style.display="";startGame()});
+function startGame(){gameWon=false;score=0;lives=11;level=0;power=0;nextLevel();$('overlay').classList.add('hidden');gameOn=true;startMusic();if(loopId)clearInterval(loopId);loopId=setInterval(tick,125)}
+$('start').addEventListener('click',()=>{if(gameWon){$('overlayTitle').textContent="♡";$('overlayText').textContent="Joie";$('start').style.display="none";return}$('start').style.display="";startGame()});
 document.addEventListener('keydown',e=>{const keys={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};if(keys[e.key]){e.preventDefault();if(gameOn)setDir(keys[e.key])}});
 document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('click',()=>{if(gameOn)setDir(b.dataset.dir)});b.addEventListener('touchstart',e=>{e.preventDefault();if(gameOn)setDir(b.dataset.dir)},{passive:false})});
 let sx=0,sy=0;canvas.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY},{passive:true});canvas.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>18&&gameOn)setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"))},{passive:true});
