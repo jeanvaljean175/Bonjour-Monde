@@ -132,7 +132,7 @@ function stepPlayer(){
  if(i>=0){score+=dots[i].pellet?50:10;if(dots[i].pellet){power=55;tone(523,.22,.035)}else tone(740,.045,.012);dots.splice(i,1)}
  const place=levels[level].places.find(p=>p.x===player.x&&p.y===player.y);
  if(place&&!place.collected){place.collected=true;score+=250}
- if(dots.length===0&&levels[level].places.every(p=>p.collected)){level++;if(level>=levels.length){win()}else{levels[level].places.forEach(p=>p.collected=false);nextLevel()}}
+ if(levels[level].places.every(p=>p.collected)){level++;if(level>=levels.length){win()}else{levels[level].places.forEach(p=>p.collected=false);nextLevel()}}
 }
 function ghostStep(g){
  let choices=Object.keys(dirs).filter(d=>open(g.x+dirs[d][0],g.y+dirs[d][1])&&d!==opposite[g.dir]);
