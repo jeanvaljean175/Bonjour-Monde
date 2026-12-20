@@ -52,7 +52,7 @@ button{border:2px solid #fff;background:linear-gradient(#fff0f4,#ff9db5);color:#
 <button id="readTitle" type="button" aria-label="Lire le titre du jeu à voix haute">🔊 Clique moi</button>
 </header>
 <section class="frame">
- <div class="topbar"><span id="levelLabel">Niveau 1 · Destination Misr & Singapooor</span><span>♡ <b id="lives">3</b></span><span>Score&nbsp; <b id="score">0</b></span><span>Record&nbsp; <b id="best">0</b></span><span id="bossHud" hidden></span></div>
+ <div class="topbar"><span id="levelLabel">Niveau 1 · Destination Misr & Singapooor</span><span>♡ <b id="lives">3</b></span><span>Score&nbsp; <b id="score">0</b></span><span id="bossHud" hidden></span></div>
  <canvas id="game" width="570" height="570" aria-label="Jeu Pac-Man"></canvas>
 </section>
 <div class="footer">MANGER ROMIOMIOM</div>
@@ -94,8 +94,6 @@ const levels=[
 ];
 const ghostColors=["#ff174d","#ff8fab","#e60035","#ff4f79"];
 let map, dots=[], player, ghosts=[], score=0,lives=4,level=0,power=0,gameOn=false,gameWon=false,loopId=null,moveTick=0,audioCtx=null,musicTimer=null,musicStep=0,jingleTimers=[],particles=[],boss=null,bossHitCooldown=0;
-const BEST_KEY="bonjour-monde-pacman-best";
-let bestScore=(()=>{try{return Number(localStorage.getItem(BEST_KEY))||0}catch(e){return 0}})();
 const dirs={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 const opposite={left:"right",right:"left",up:"down",down:"up"};
 function center(x,y){return {x:x*TILE+TILE/2,y:y*TILE+TILE/2}}
@@ -184,7 +182,7 @@ function tick(){
  if(power>0)power--;
  collision();updateParticles();updateHud();draw();
 }
-function updateHud(){$('score').textContent=score;$('lives').textContent=lives;if(score>bestScore){bestScore=score;try{localStorage.setItem(BEST_KEY,String(bestScore))}catch(e){}}$('best').textContent=bestScore;const bh=$("bossHud");if(boss){bh.hidden=false;bh.textContent="BOSS "+"♥".repeat(boss.hp)}else{bh.hidden=true;bh.textContent=""}}
+function updateHud(){$('score').textContent=score;$('lives').textContent=lives;const bh=$("bossHud");if(boss){bh.hidden=false;bh.textContent="BOSS "+"♥".repeat(boss.hp)}else{bh.hidden=true;bh.textContent=""}}
 function nextLevel(){setupLevel();updateHud();draw();updateHud()}
 function showOverlay(title,text,button){gameOn=false;stopMusic();clearInterval(loopId);$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button;$('overlay').classList.remove('hidden')}
 function gameOver(){showOverlay("L00zer lol","Tu t'es fait bouffer","Recommencer pour romiomiom");playJingle([330,294,262,220,196,165,147],230)}
