@@ -10,9 +10,9 @@
 :root{--ink:#430016;--plum:#79001f;--rose:#ff789b;--rose2:#fff0f3;--gold:#ffcfda;--gold2:#fff7f8}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#ffb4c7,#e51b49 48%,#65001e);color:var(--rose2);font-family:Georgia,"Times New Roman",serif}
-body{display:grid;place-items:center;position:relative} body:before,body:after{content:"♥  💋  ♥  💘  ♥  💋  ♥";position:fixed;left:0;right:0;text-align:center;color:#fff4;font:clamp(20px,4vw,42px) system-ui;letter-spacing:.35em;pointer-events:none;z-index:0}body:before{top:3px}body:after{bottom:3px}
+body{display:grid;place-items:center;position:relative}
 #app{width:min(100vw,1100px);padding:clamp(8px,2vw,20px);text-align:center}
-header{margin:0 auto 10px}
+header{width:100%;margin:0 auto 10px;text-align:center} h1{text-align:center;width:100%;margin-left:auto;margin-right:auto}
 h1{font-size:clamp(18px,3vw,30px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0;text-shadow:0 3px 0 #b5092b,0 0 22px #ffdae4}
 #intro{font-family:system-ui,sans-serif;font-size:clamp(12px,1.8vw,15px);font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:5px 0 10px;text-shadow:0 2px 8px #8b0028}
 #readTitle{padding:7px 14px;margin:0 0 10px;font-size:10px;letter-spacing:.08em}
@@ -119,7 +119,7 @@ function tone(freq,duration,volume=.025){
  try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=(musicStep%4===0)?"triangle":"square";osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}
 }
 const melody=[784,988,1175,988,880,1047,1319,1047,988,1175,1568,1175,1047,988,880,784,659,784,988,1175,1047,988,784,659];
-function startMusic(){stopMusic();try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicStep=0;musicTimer=setInterval(()=>{tone(melody[musicStep%melody.length],.16,.014);musicStep++},165)}catch(e){}}
+async function startMusic(){stopMusic();try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state!=="running")await audioCtx.resume();if(!gameOn)return;musicStep=0;musicTimer=setInterval(()=>{if(audioCtx&&audioCtx.state==="running"){tone(melody[musicStep%melody.length],.16,.014);musicStep++}},165)}catch(e){}}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}jingleTimers.forEach(id=>clearTimeout(id));jingleTimers=[]}
 function playJingle(notes,stepMs=180){stopMusic();notes.forEach((note,i)=>{jingleTimers.push(setTimeout(()=>tone(note,.22,.04),i*stepMs))})}
 function draw(){
