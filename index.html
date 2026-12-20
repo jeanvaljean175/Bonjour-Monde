@@ -52,7 +52,7 @@ button{border:2px solid #fff;background:linear-gradient(#fff0f4,#ff9db5);color:#
 <button id="readTitle" type="button" aria-label="Lire le titre du jeu à voix haute">🔊 Clique moi</button>
 </header>
 <section class="frame">
- <div class="topbar"><span id="levelLabel">Niveau 1 · Destination Misr & Singapooor</span><span>♡ <b id="lives">3</b></span><span>Score&nbsp; <b id="score">0</b></span><span id="bossHud" hidden></span></div>
+ <div class="topbar"><span id="levelLabel">Niveau 1 · Destination Misr & Singapooor</span><span>♡ <b id="lives">4</b></span><span>Score&nbsp; <b id="score">0</b></span><span id="bossHud" hidden></span></div>
  <canvas id="game" width="570" height="570" aria-label="Jeu Pac-Man"></canvas>
 </section>
 <div class="footer">MANGER ROMIOMIOM</div>
@@ -107,14 +107,14 @@ function setupLevel(){
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(map[y][x]!=="#")dots.push({x,y,pellet:((x===1||x===17)&&(y===3||y===15))});
  player={x:9,y:11,dir:"left",want:"left",mouth:0};
  ghosts=ghostColors.map((c,i)=>({x:9+(i%2?1:-1),y:8+Math.floor(i/2),dir:["left","right","up","down"][i],color:c,homeX:9+(i%2?1:-1),homeY:8+Math.floor(i/2)}));
- boss=level===levels.length-1?{x:9,y:9,hp:4,homeX:9,homeY:9,moveCounter:0}:null;bossHitCooldown=0;particles=[];
+ boss=null;bossHitCooldown=0;particles=[];
  $('levelLabel').textContent=`Niveau ${level+1} · ${levels[level].name}`;updateHud();
 }
 function allFloor(x,y){return map[y]&&map[y][x]!=="#"}
 function burst(x,y,count=12){for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.35,v=1+Math.random()*2.2;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:22+Math.random()*10,size:4+Math.random()*5})}}
 function updateParticles(){particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy-=.025;p.life--})}
 function showLevelCelebration(){const el=$("levelToast");el.textContent="💘 NIVEAU "+(level+1)+" — ON CONTINUE ! Youpi.";el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1500);playJingle([784,988,1175,1568],130);jingleTimers.push(setTimeout(()=>{if(gameOn)startMusic()},950))}
-function checkProgress(){if(dots.length!==0||!levels[level].places.every(p=>p.collected))return;if(level===levels.length-1){if(!boss)win();return}level++;nextLevel();showLevelCelebration()}
+function checkProgress(){if(dots.length!==0||!levels[level].places.every(p=>p.collected))return;if(level===levels.length-1){win();return}level++;nextLevel();showLevelCelebration()}
 function tone(freq,duration,volume=.025){
  try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=(musicStep%4===0)?"triangle":"square";osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}
 }
@@ -187,7 +187,7 @@ function nextLevel(){setupLevel();updateHud();draw();updateHud()}
 function showOverlay(title,text,button){gameOn=false;stopMusic();clearInterval(loopId);$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button;$('overlay').classList.remove('hidden')}
 function gameOver(){showOverlay("L00zer lol","Tu t'es fait bouffer","Recommencer pour romiomiom");playJingle([330,294,262,220,196,165,147],230)}
 function win(){gameWon=true;gameOn=false;stopMusic();playJingle([523,659,784,1047,1319,1568,1319,1568],150);clearInterval(loopId);$('overlayTitle').textContent="Veux-tu être mon oeil ?";$('overlayText').textContent="";$('start').textContent="J'axepte";$('overlay').classList.remove('hidden')}
-function startGame(){gameWon=false;score=0;lives=17;level=0;power=0;particles=[];boss=null;nextLevel();$('overlay').classList.add('hidden');gameOn=true;startMusic();if(loopId)clearInterval(loopId);loopId=setInterval(tick,125)}
+function startGame(){gameWon=false;score=0;lives=4;level=0;power=0;particles=[];boss=null;nextLevel();$('overlay').classList.add('hidden');gameOn=true;startMusic();if(loopId)clearInterval(loopId);loopId=setInterval(tick,125)}
 $('start').addEventListener('click',()=>{if(gameWon){$('overlayTitle').textContent="ᗧ";$('overlayText').textContent="Je suis joie.";$('start').style.display="none";return}$('start').style.display="";startGame()});
 $('readTitle').addEventListener('click',()=>{if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){$('readTitle').textContent='Voix non disponible';return}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance('L’indispensable accompagnement de l’être');utterance.lang='fr-FR';utterance.rate=.88;utterance.pitch=1.08;window.speechSynthesis.speak(utterance)});
 document.addEventListener('keydown',e=>{const keys={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};if(keys[e.key]){e.preventDefault();if(gameOn)setDir(keys[e.key])}});
