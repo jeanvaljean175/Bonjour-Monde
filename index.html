@@ -93,7 +93,7 @@ const levels=[
  {name:"Misr vers Lausanne",places:[{x:1,y:17,e:"🌾",n:"Sapa"},{x:17,y:17,e:"🏮",n:"Hanoïïï"}]}
 ];
 const ghostColors=["#ff174d","#ff8fab","#e60035","#ff4f79"];
-let map, dots=[], player, ghosts=[], score=0,lives=4,level=0,power=0,gameOn=false,gameWon=false,loopId=null,moveTick=0,audioCtx=null,musicTimer=null,musicStep=0,jingleTimers=[],particles=[],boss=null,bossHitCooldown=0;
+let map, dots=[], player, ghosts=[], score=0,lives=24,level=0,power=0,gameOn=false,gameWon=false,loopId=null,moveTick=0,audioCtx=null,musicTimer=null,musicStep=0,jingleTimers=[],particles=[],boss=null,bossHitCooldown=0;
 const dirs={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 const opposite={left:"right",right:"left",up:"down",down:"up"};
 function center(x,y){return {x:x*TILE+TILE/2,y:y*TILE+TILE/2}}
@@ -187,7 +187,7 @@ function nextLevel(){setupLevel();updateHud();draw();updateHud()}
 function showOverlay(title,text,button){gameOn=false;stopMusic();clearInterval(loopId);$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button;$('overlay').classList.remove('hidden')}
 function gameOver(){showOverlay("L00zer lol","Tu t'es fait bouffer","Recommencer pour romiomiom");playJingle([330,294,262,220,196,165,147],230)}
 function win(){gameWon=true;gameOn=false;stopMusic();playJingle([523,659,784,1047,1319,1568,1319,1568],150);clearInterval(loopId);$('overlayTitle').textContent="Veux-tu être mon oeil ?";$('overlayText').textContent="";$('start').textContent="J'axepte";$('overlay').classList.remove('hidden')}
-function startGame(){gameWon=false;score=0;lives=4;level=0;power=0;particles=[];boss=null;nextLevel();$('overlay').classList.add('hidden');gameOn=true;startMusic();if(loopId)clearInterval(loopId);loopId=setInterval(tick,125)}
+function startGame(){gameWon=false;score=0;lives=24;level=0;power=0;particles=[];boss=null;nextLevel();$('overlay').classList.add('hidden');gameOn=true;startMusic();if(loopId)clearInterval(loopId);loopId=setInterval(tick,125)}
 $('start').addEventListener('click',()=>{if(gameWon){$('overlayTitle').textContent="ᗧ";$('overlayText').textContent="Je suis joie.";$('start').style.display="none";return}$('start').style.display="";startGame()});
 $('readTitle').addEventListener('click',()=>{if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){$('readTitle').textContent='Voix non disponible';return}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance('L’indispensable accompagnement de l’être');utterance.lang='fr-FR';utterance.rate=.88;utterance.pitch=1.08;window.speechSynthesis.speak(utterance)});
 document.addEventListener('keydown',e=>{const keys={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};if(keys[e.key]){e.preventDefault();if(gameOn)setDir(keys[e.key])}});
