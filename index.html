@@ -88,10 +88,11 @@ const levels=[
  {name:"Misr vers Lausanne",places:[{x:1,y:17,e:"🌾",n:"Sapa"},{x:17,y:17,e:"🏮",n:"Hanoïïï"}]}
 ];
 const ghostColors=["#ff174d","#ff8fab","#e60035","#ff4f79"];
-let map, dots=[], player, ghosts=[], score=0,lives=11,level=0,power=0,gameOn=false,gameWon=false,loopId=null,moveTick=0,audioCtx=null,musicTimer=null,musicStep=0;
+let map, dots=[], player, ghosts=[], score=0,lives=3,level=0,power=0,gameOn=false,gameWon=false,loopId=null,moveTick=0,audioCtx=null,musicTimer=null,musicStep=0;
 const dirs={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 const opposite={left:"right",right:"left",up:"down",down:"up"};
-function center(x,y){return {x:x*TILE+TILE/2,y:y*TILE+TILE/2}}\nfunction heartPath(x,y,size){const s=size;ctx.beginPath();ctx.moveTo(x,y+s*.42);ctx.bezierCurveTo(x-s*.18,y+s*.25,x-s*.58,y-s*.02,x-s*.48,y-s*.32);ctx.bezierCurveTo(x-s*.42,y-s*.62,x-s*.08,y-s*.62,x,y-s*.35);ctx.bezierCurveTo(x+s*.08,y-s*.62,x+s*.42,y-s*.62,x+s*.48,y-s*.32);ctx.bezierCurveTo(x+s*.58,y-s*.02,x+s*.18,y+s*.25,x,y+s*.42);ctx.closePath()}
+function center(x,y){return {x:x*TILE+TILE/2,y:y*TILE+TILE/2}}
+function heartPath(x,y,size){const s=size;ctx.beginPath();ctx.moveTo(x,y+s*.42);ctx.bezierCurveTo(x-s*.18,y+s*.25,x-s*.58,y-s*.02,x-s*.48,y-s*.32);ctx.bezierCurveTo(x-s*.42,y-s*.62,x-s*.08,y-s*.62,x,y-s*.35);ctx.bezierCurveTo(x+s*.08,y-s*.62,x+s*.42,y-s*.62,x+s*.48,y-s*.32);ctx.bezierCurveTo(x+s*.58,y-s*.02,x+s*.18,y+s*.25,x,y+s*.42);ctx.closePath()}
 function open(x,y){return x>=0&&x<W&&y>=0&&y<H&&map[y][x]!=="#"}
 function setupLevel(){
  levels[level].places.forEach(p=>p.collected=false);
@@ -105,10 +106,10 @@ function setupLevel(){
 }
 function allFloor(x,y){return map[y]&&map[y][x]!=="#"}
 function tone(freq,duration,volume=.025){
- try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="square";osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}
+ try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=(musicStep%4===0)?"triangle":"square";osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}
 }
-const melody=[659,784,988,784,880,1047,880,784,659,784,880,784,587,659,784,659];
-function startMusic(){stopMusic();try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicStep=0;musicTimer=setInterval(()=>{tone(melody[musicStep%melody.length],.12,.012);musicStep++},190)}catch(e){}}
+const melody=[784,988,1175,988,880,1047,1319,1047,988,1175,1568,1175,1047,988,880,784,659,784,988,1175,1047,988,784,659];
+function startMusic(){stopMusic();try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicStep=0;musicTimer=setInterval(()=>{tone(melody[musicStep%melody.length],.16,.014);musicStep++},165)}catch(e){}}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 function draw(){
  ctx.clearRect(0,0,canvas.width,canvas.height);const bg=ctx.createLinearGradient(0,0,canvas.width,canvas.height);bg.addColorStop(0,"#8b0028");bg.addColorStop(.5,"#4d001b");bg.addColorStop(1,"#b50936");ctx.fillStyle=bg;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.save();ctx.globalAlpha=.27;ctx.font="17px Arial";ctx.textAlign="center";for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++)if((xx*7+yy*11)%4===0&&map[yy][xx]!=="#")ctx.fillText("♥",xx*TILE+15,yy*TILE+20);ctx.restore();
@@ -164,7 +165,7 @@ function nextLevel(){setupLevel();draw();updateHud()}
 function showOverlay(title,text,button){gameOn=false;stopMusic();clearInterval(loopId);$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button;$('overlay').classList.remove('hidden')}
 function gameOver(){showOverlay("L00zer lol","Tu t'es fait bouffer","Recommencer pour romiomiom")}
 function win(){gameWon=true;gameOn=false;stopMusic();[523,659,784,1047].forEach((n,i)=>setTimeout(()=>tone(n,.32,.045),i*180));clearInterval(loopId);$('overlayTitle').textContent="Veux-tu rester ce que tu représentes pour moi à tout jamais ?";$('overlayText').textContent="";$('start').textContent="J'axepte";$('overlay').classList.remove('hidden')}
-function startGame(){gameWon=false;score=0;lives=11;level=0;power=0;nextLevel();$('overlay').classList.add('hidden');gameOn=true;startMusic();if(loopId)clearInterval(loopId);loopId=setInterval(tick,125)}
+function startGame(){gameWon=false;score=0;lives=3;level=0;power=0;nextLevel();$('overlay').classList.add('hidden');gameOn=true;startMusic();if(loopId)clearInterval(loopId);loopId=setInterval(tick,125)}
 $('start').addEventListener('click',()=>{if(gameWon){$('overlayTitle').textContent="ᗧ";$('overlayText').textContent="Je suis joie.";$('start').style.display="none";return}$('start').style.display="";startGame()});
 document.addEventListener('keydown',e=>{const keys={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};if(keys[e.key]){e.preventDefault();if(gameOn)setDir(keys[e.key])}});
 document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('click',()=>{if(gameOn)setDir(b.dataset.dir)});b.addEventListener('touchstart',e=>{e.preventDefault();if(gameOn)setDir(b.dataset.dir)},{passive:false})});
