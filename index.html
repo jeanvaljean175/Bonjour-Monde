@@ -4,32 +4,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#170d1d">
+<meta name="theme-color" content="#b5092b">
 <title>L'indispensable accompagnement de l'être</title>
 <style>
-:root{--ink:#170d1d;--plum:#28152b;--rose:#e9a9bd;--rose2:#f6dce5;--gold:#d8b56b;--gold2:#f6e5b4}
+:root{--ink:#430016;--plum:#79001f;--rose:#ff789b;--rose2:#fff0f3;--gold:#ffcfda;--gold2:#fff7f8}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#503044,#1a1021 62%,#100a15);color:var(--rose2);font-family:Georgia,"Times New Roman",serif}
-body{display:grid;place-items:center}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#ffb4c7,#e51b49 48%,#65001e);color:var(--rose2);font-family:Georgia,"Times New Roman",serif}
+body{display:grid;place-items:center;position:relative} body:before,body:after{content:"♥  💋  ♥  💘  ♥  💋  ♥";position:fixed;left:0;right:0;text-align:center;color:#fff4;font:clamp(20px,4vw,42px) system-ui;letter-spacing:.35em;pointer-events:none;z-index:0}body:before{top:3px}body:after{bottom:3px}
 #app{width:min(100vw,1100px);padding:clamp(8px,2vw,20px);text-align:center}
 header{margin:0 auto 10px}
-h1{font-size:clamp(18px,3vw,30px);font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--gold2);margin:0;text-shadow:0 2px 18px #e9a9bd55}
-#intro{font-family:system-ui,sans-serif;font-size:clamp(12px,1.8vw,15px);letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin:5px 0 10px}
-.frame{position:relative;padding:clamp(7px,1.3vw,14px);border:1px solid #d8b56b99;border-radius:17px;background:linear-gradient(135deg,#3b2438,#1b1020 48%,#342033);box-shadow:0 0 0 3px #d8b56b22,0 16px 50px #0009}
-.frame:before{content:"";position:absolute;inset:4px;border:1px solid #f6e5b433;border-radius:12px;pointer-events:none}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 5px 8px;font:600 clamp(10px,1.7vw,14px) system-ui,sans-serif;letter-spacing:.08em;color:var(--gold2);text-transform:uppercase}
+h1{font-size:clamp(18px,3vw,30px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0;text-shadow:0 3px 0 #b5092b,0 0 22px #ffdae4}
+#intro{font-family:system-ui,sans-serif;font-size:clamp(12px,1.8vw,15px);font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:5px 0 10px;text-shadow:0 2px 8px #8b0028}
+.frame{position:relative;padding:clamp(7px,1.3vw,14px);border:3px solid #fff0f4;border-radius:22px;background:linear-gradient(135deg,#ff4f79,#a9002c 48%,#ff9bb3);box-shadow:0 0 0 5px #ffb6c833,0 16px 50px #50001899,0 0 30px #fff6}
+.frame:before{content:"♥  ♥  ♥  ♥  ♥  ♥  ♥";position:absolute;inset:4px;border:2px dashed #ffdce5;border-radius:15px;pointer-events:none;color:#ffdce5;font:12px system-ui;letter-spacing:.55em;padding:3px;opacity:.8}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 5px 8px;font:900 clamp(10px,1.7vw,14px) system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-transform:uppercase;text-shadow:0 2px 5px #6b001d}
 .topbar span{white-space:nowrap}
-#game{display:block;width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain;background:#100b19;border-radius:7px;touch-action:none}
-.footer{font:11px system-ui,sans-serif;letter-spacing:.1em;color:#d8b56b;margin:9px 0 0}
-#rotate{display:none;position:fixed;inset:0;z-index:10;background:#170d1d;color:var(--gold2);place-items:center;padding:30px;font:16px system-ui,sans-serif;text-align:center}
+#game{display:block;width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain;background:#65001e;border:2px solid #ffcada;border-radius:12px;touch-action:none}
+.footer{font:900 12px system-ui,sans-serif;letter-spacing:.18em;color:#fff;margin:9px 0 0;text-shadow:0 2px 5px #70001e}
+#rotate{display:none;position:fixed;inset:0;z-index:10;background:#a9002c;color:#fff;place-items:center;padding:30px;font:16px system-ui,sans-serif;text-align:center}
 #rotate .ornament{font-size:38px;margin-bottom:12px}
 #overlay{display:grid;position:fixed;inset:0;z-index:8;place-items:center;padding:20px;background:#100a15eF}
 #overlay.hidden{display:none}
-.dialog{width:min(92vw,540px);padding:clamp(24px,5vw,46px);border:1px solid var(--gold);outline:1px solid #d8b56b44;outline-offset:6px;border-radius:4px;background:linear-gradient(145deg,#43293d,#211426 70%);box-shadow:0 25px 90px #000b;text-align:center}
-.kicker{font:11px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
-.dialog h2{font-size:clamp(26px,6vw,43px);line-height:1.15;font-weight:400;color:#f6dce5;margin:10px 0 18px}
-.dialog p{font:14px/1.6 system-ui,sans-serif;color:#e8cbd7}
-button{border:1px solid var(--gold);background:linear-gradient(#f2dba7,#c99e55);color:#28152b;padding:12px 30px;border-radius:2px;font:700 12px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.dialog{width:min(92vw,540px);padding:clamp(24px,5vw,46px);border:3px solid #fff0f4;outline:2px dashed #ff9db5;outline-offset:6px;border-radius:20px;background:linear-gradient(145deg,#ff6688,#a9002c 70%);box-shadow:0 25px 90px #4d001dbb;text-align:center}
+.kicker{font:900 11px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffe1e8;margin:0 0 14px}
+.dialog h2{font-size:clamp(26px,6vw,43px);line-height:1.15;font-weight:900;color:#fff;margin:10px 0 18px;text-shadow:0 3px 0 #990027}
+.dialog p{font:700 14px/1.6 system-ui,sans-serif;color:#ffe4eb}
+button{border:2px solid #fff;background:linear-gradient(#fff0f4,#ff9db5);color:#a0002b;padding:12px 30px;border-radius:999px;font:900 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 #79001f}
 #yes{font-size:14px;padding:14px 44px;margin-top:12px}
 #touch{display:none;position:fixed;right:12px;bottom:12px;z-index:5;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,38px);gap:4px;opacity:.8}
 #touch button{padding:0;font:20px system-ui,sans-serif;border-radius:9px;letter-spacing:0}
@@ -87,7 +87,7 @@ const levels=[
  {name:"De NYC à Sapa",places:[{x:1,y:1,e:"🏜️",n:"Misr"},{x:17,y:1,e:"🌳",n:"Singapoooorrr"}]},
  {name:"Misr vers Lausanne",places:[{x:1,y:17,e:"🌾",n:"Sapa"},{x:17,y:17,e:"🏮",n:"Hanoïïï"}]}
 ];
-const ghostColors=["#ef668e","#64d9d2","#f6a64e","#b69af2"];
+const ghostColors=["#ff174d","#ff8fab","#e60035","#ff4f79"];
 let map, dots=[], player, ghosts=[], score=0,lives=11,level=0,power=0,gameOn=false,gameWon=false,loopId=null,moveTick=0,audioCtx=null,musicTimer=null,musicStep=0;
 const dirs={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 const opposite={left:"right",right:"left",up:"down",down:"up"};
@@ -111,16 +111,16 @@ const melody=[659,784,988,784,880,1047,880,784,659,784,880,784,587,659,784,659];
 function startMusic(){stopMusic();try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicStep=0;musicTimer=setInterval(()=>{tone(melody[musicStep%melody.length],.12,.012);musicStep++},190)}catch(e){}}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 function draw(){
- ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#100b19";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.clearRect(0,0,canvas.width,canvas.height);const bg=ctx.createLinearGradient(0,0,canvas.width,canvas.height);bg.addColorStop(0,"#8b0028");bg.addColorStop(.5,"#4d001b");bg.addColorStop(1,"#b50936");ctx.fillStyle=bg;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.save();ctx.globalAlpha=.27;ctx.font="17px Arial";ctx.textAlign="center";for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++)if((xx*7+yy*11)%4===0&&map[yy][xx]!=="#")ctx.fillText("♥",xx*TILE+15,yy*TILE+20);ctx.restore();
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(map[y][x]==="#"){
-  const px=x*TILE,py=y*TILE;ctx.fillStyle="#38243d";ctx.fillRect(px+1,py+1,TILE-2,TILE-2);
-  ctx.strokeStyle="#d8b56b";ctx.lineWidth=1.15;ctx.strokeRect(px+3,py+3,TILE-6,TILE-6);
-  ctx.strokeStyle="#e9a9bd55";ctx.strokeRect(px+6,py+6,TILE-12,TILE-12);
+  const px=x*TILE,py=y*TILE;ctx.fillStyle="#e51b49";ctx.fillRect(px+1,py+1,TILE-2,TILE-2);
+  ctx.strokeStyle="#ffb5c8";ctx.lineWidth=1.6;ctx.strokeRect(px+3,py+3,TILE-6,TILE-6);
+  ctx.strokeStyle="#fff4f7aa";ctx.strokeRect(px+6,py+6,TILE-12,TILE-12);
  }
  levels[level].places.forEach(p=>{const c=center(p.x,p.y);ctx.fillStyle="#4a2d42";ctx.beginPath();ctx.arc(c.x,c.y,12,0,Math.PI*2);ctx.fill();ctx.font="17px 'Apple Color Emoji','Segoe UI Emoji',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.e,c.x,c.y+1)});
- dots.forEach(d=>{const c=center(d.x,d.y);if(levels[level].places.some(p=>p.x===d.x&&p.y===d.y))return;ctx.beginPath();ctx.fillStyle="#f6e5b4";ctx.arc(c.x,c.y,d.pellet?5:2.5,0,Math.PI*2);ctx.fill()});
+ dots.forEach(d=>{const c=center(d.x,d.y);if(levels[level].places.some(p=>p.x===d.x&&p.y===d.y))return;ctx.beginPath();ctx.fillStyle=d.pellet?"#fff0f4":"#ffb6c8";ctx.arc(c.x,c.y,d.pellet?5:2.5,0,Math.PI*2);ctx.fill()});
  const pc=center(player.x,player.y),a={right:0,left:Math.PI,up:-Math.PI/2,down:Math.PI/2}[player.dir]||0;
- ctx.beginPath();ctx.fillStyle="#f4d36f";ctx.moveTo(pc.x,pc.y);ctx.arc(pc.x,pc.y,12,a+.25+Math.abs(Math.sin(player.mouth))*.28,a+Math.PI*2-.25-Math.abs(Math.sin(player.mouth))*.28);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.fillStyle="#ffcfda";ctx.moveTo(pc.x,pc.y);ctx.arc(pc.x,pc.y,12,a+.25+Math.abs(Math.sin(player.mouth))*.28,a+Math.PI*2-.25-Math.abs(Math.sin(player.mouth))*.28);ctx.closePath();ctx.fill();
  ghosts.forEach(g=>{const c=center(g.x,g.y);ctx.fillStyle=power>0?"#8fa6e8":g.color;ctx.beginPath();ctx.arc(c.x,c.y-2,11,Math.PI,0);ctx.lineTo(c.x+11,c.y+10);ctx.lineTo(c.x+5,c.y+6);ctx.lineTo(c.x,c.y+10);ctx.lineTo(c.x-5,c.y+6);ctx.lineTo(c.x-11,c.y+10);ctx.closePath();ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(c.x-4,c.y-3,3,0,Math.PI*2);ctx.arc(c.x+4,c.y-3,3,0,Math.PI*2);ctx.fill();ctx.fillStyle="#34233d";ctx.beginPath();ctx.arc(c.x-4,c.y-3,1.4,0,Math.PI*2);ctx.arc(c.x+4,c.y-3,1.4,0,Math.PI*2);ctx.fill()});
 }
 function setDir(d){player.want=d}
