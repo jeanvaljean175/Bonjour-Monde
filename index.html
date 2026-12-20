@@ -20,7 +20,8 @@ h1{font-size:clamp(18px,3vw,30px);font-weight:900;letter-spacing:.08em;text-tran
 .frame:before{content:"♥  ♥  ♥  ♥  ♥  ♥  ♥";position:absolute;inset:4px;border:2px dashed #ffdce5;border-radius:15px;pointer-events:none;color:#ffdce5;font:12px system-ui;letter-spacing:.55em;padding:3px;opacity:.8}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 5px 8px;font:900 clamp(10px,1.7vw,14px) system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-transform:uppercase;text-shadow:0 2px 5px #6b001d}
 .topbar span{white-space:nowrap}
-#game{display:block;width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain;background:#65001e;border:2px solid #ffcada;border-radius:12px;touch-action:none}
+#game{display:block;width:min(100%,calc(100dvh - 190px));max-width:100%;height:auto;max-height:calc(100dvh - 190px);aspect-ratio:1/1;object-fit:contain;background:#65001e;border:2px solid #ffcada;border-radius:12px;touch-action:none;margin:0 auto}
+@media (max-height:620px) and (orientation:landscape){#app{padding:5px 10px}header{margin-bottom:4px}h1{font-size:clamp(15px,2.4vw,23px)}#intro{margin:2px 0 4px}#readTitle{padding:4px 10px;margin-bottom:4px}.frame{padding:6px}#game{width:min(100%,calc(100dvh - 125px));max-height:calc(100dvh - 125px)}.footer{margin-top:4px;font-size:10px}}
 .footer{font:900 12px system-ui,sans-serif;letter-spacing:.18em;color:#fff;margin:9px 0 0;text-shadow:0 2px 5px #70001e}
 #rotate{display:none;position:fixed;inset:0;z-index:10;background:#a9002c;color:#fff;place-items:center;padding:30px;font:16px system-ui,sans-serif;text-align:center}
 #rotate .ornament{font-size:38px;margin-bottom:12px}
@@ -114,7 +115,7 @@ function setupLevel(){
 function allFloor(x,y){return map[y]&&map[y][x]!=="#"}
 function burst(x,y,count=12){for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.35,v=1+Math.random()*2.2;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:22+Math.random()*10,size:4+Math.random()*5})}}
 function updateParticles(){particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy-=.025;p.life--})}
-function showLevelCelebration(){const el=$("levelToast");el.textContent="💘 NIVEAU "+(level+1)+" — ON CONTINUE ! Youpi.";el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1500);playJingle([784,988,1175,1568],130)}
+function showLevelCelebration(){const el=$("levelToast");el.textContent="💘 NIVEAU "+(level+1)+" — ON CONTINUE ! Youpi.";el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1500);playJingle([784,988,1175,1568],130);jingleTimers.push(setTimeout(()=>{if(gameOn)startMusic()},950))}
 function checkProgress(){if(dots.length!==0||!levels[level].places.every(p=>p.collected))return;if(level===levels.length-1){if(!boss)win();return}level++;nextLevel();showLevelCelebration()}
 function tone(freq,duration,volume=.025){
  try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=(musicStep%4===0)?"triangle":"square";osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}
