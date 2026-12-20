@@ -168,6 +168,12 @@ function collision(){
   if(power>0){const gc=center(g.x,g.y);burst(gc.x,gc.y,18);g.x=g.homeX;g.y=g.homeY;score+=200}
   else{lives--;updateHud();if(lives<=0){gameOver();return}player.x=9;player.y=11;ghosts.forEach(g=>{g.x=g.homeX;g.y=g.homeY});return}
  }
+ if(boss&&boss.x===player.x&&boss.y===player.y&&bossHitCooldown===0){
+  bossHitCooldown=10;
+  if(power>0){const bc=center(boss.x,boss.y);burst(bc.x,bc.y,28);boss.hp--;score+=500;power=0;tone(880,.3,.05);if(boss.hp<=0){boss=null;playJingle([880,1175,1397,1760],120)}}
+  else{lives--;updateHud();if(lives<=0){gameOver();return}player.x=9;player.y=11;ghosts.forEach(g=>{g.x=g.homeX;g.y=g.homeY})}
+ }
+ checkProgress();
 }
 function tick(){
  if(!gameOn)return;moveTick++;
